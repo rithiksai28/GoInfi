@@ -1,0 +1,11 @@
+{% if page and (page>1 or more) %}
+  <div class="actions" aria-label="Results pages">
+    {% if page>1 %}
+      <a href="?{{dict(request.args,page=page-1)|urlencode}}">Previous page</a>
+    {% endif %}
+    <span>Page {{page}}</span>
+    {% if more %}
+      <a href="?{{dict(request.args,page=page+1)|urlencode}}">Next page</a>
+    {% endif %}
+  </div>
+{% endif %}

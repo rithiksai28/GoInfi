@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+  <form class="toolbar">
+    <label>Search by passenger, roll number, route or state
+    <input type="search" name="q" value="{{request.args.get('q','')}}">
+  </label>
+  <button>Search</button>
+</form>
+<div class="scroll">
+  <table>
+    <thead>
+      <tr>
+        <th>Passenger</th>
+        <th>Bus pass</th>
+        <th>Allocation</th>
+        <th>Issued</th>
+        <th>Expiry</th>
+        <th>State</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in passes %}
+        <tr>
+          <td>
+            <strong>{{p.student}}</strong>
+            <small>{{p.roll}}</small>
+          </td>
+          <td>{{'GP-%06d'|format(p.id)}}</td>
+          <td>{{p.route}} · {{p.bus}}<small>{{p.boarding}} · {{p.pickup|clock}}</small>
+        </td>
+        <td>{{p.issued}}</td>
+        <td>{{p.expires}}</td>
+        <td>{{p.state}}</td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="6">No matching passenger allocations.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% include 'pager.html' %}
+{% endblock %}

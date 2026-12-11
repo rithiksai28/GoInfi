@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% if admin %}
+    <form class="toolbar">
+      <label>Payment<select name="payment">
+        <option value="">All payments</option>
+        {% for state in ["Verified","Unverified","Not required"] %}
+          <option {% if request.args.payment==state %}selected{% endif %}>{{state}}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Route name<input name="route" value="{{request.args.get('route','')}}">
+    </label>
+    <label>Request type<select name="kind">
+      <option value="">All requests</option>
+      {% for k in ["Application","Cancellation","Renewal","Route change"] %}
+        <option {% if request.args.kind==k %}selected{% endif %}>{{k}}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button>Apply filters</button>
+</form>
+{% endif %}
+<form class="toolbar">
+  <label>Search requests<input type="search" name="q" value="{{request.args.get('q','')}}">
+  </label>
+  <button>Search</button>
+</form>
+{% for q in history %}
+  <details class="record" data-record>
+    <summary>
+      <strong>{{q.kind}} #{{q.id}}</strong> · {{q.student}} · {{q.route}} <span>{{q.status}}</span>
+    </summary>
+    <dl>
+      {% for label,value in [('Submitted',q.submitted),('Original route',q.original_route),('Boarding point',q.boarding),('Available seats',q.available),('Fee required',q.required_fee|rupees),('Payment',q.payment),('Receipt',q.receipt),('Decision',q.decision),('Decision date',q.decided_at)] %}
+        {% if value!=none and value!='' %}
+          <div>
+            <dt>{{label}}</dt>
+            <dd>{{value}}</dd>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </dl>
+    {% if q.status in ['Awaiting approval','Awaiting payment'] %}
+      {% if admin %}
+        {% if q.status=='Awaiting payment' %}
+          <form class="toolbar" method="post" action="/review/{{q.id}}/verify" data-confirm="Verify this recorded payment?">{{csrf()}}<label>Receipt reference<input required name="receipt">
+          </label>
+          <label>Verified amount<input required type="number" min="0" step=".01" name="amount">
+          </label>
+          <button>Verify payment</button>
+        </form>
+      {% else %}
+        <form method="post" action="/review/{{q.id}}/approve" data-confirm="Approve this request?">{{csrf()}}<button>Approve {{q.kind|lower}}</button>
+      </form>
+    {% endif %}
+    <form class="toolbar" method="post" action="/review/{{q.id}}/reject" data-confirm="Reject this request?">{{csrf()}}<label>Reason for rejection<input name="reason" required>
+    </label>
+    <button class="secondary">Reject</button>
+  </form>
+{% else %}
+  <form method="post" data-confirm="Withdraw this request?">{{csrf()}}<input type="hidden" name="id" value="{{q.id}}">
+    <button class="secondary" name="kind" value="Withdraw">Withdraw request</button>
+  </form>
+{% endif %}
+{% endif %}
+</details>
+{% else %}
+  <p>No requests have been submitted.</p>
+{% endfor %}
+{% include "pager.html" %}
+{% endblock %}

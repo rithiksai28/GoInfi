@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+  <p>College pickup schedules for 2026–27. Fees and bus allocations use demonstration values.</p>
+  <form class="toolbar">
+    {% if request.args.pass_id %}
+      <input type="hidden" name="pass_id" value="{{request.args.pass_id}}">
+    {% endif %}
+    <label>Search routes or boarding points<input type="search" name="q" value="{{request.args.get('q','')}}" placeholder="Route or boarding point">
+    </label>
+    <button>Search</button>
+  </form>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Route</th>
+          <th>Stops</th>
+          <th>First pickup</th>
+          <th>Arrival</th>
+          <th>Fee</th>
+          <th>Seats available</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in fleet %}
+          <tr>
+            <td>
+              <a href="{{url_for('detail',rid=r.id,pass_id=request.args.get('pass_id') or none)}}">{{r.name}}</a>
+              <small>{{r.description}}</small>
+            </td>
+            <td>{{r.points}}</td>
+            <td>{{r.first_pickup|clock}}</td>
+            <td>{{r.arrival|clock}}</td>
+            <td>{{r.fee|rupees}}</td>
+            <td>{{r.capacity-r.occupied if r.enabled and r.bus_enabled else 'Out of service'}}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="6">No routes match your search.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

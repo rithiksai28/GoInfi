@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+  <p>Configure demonstration vehicles, fees and service assignments. Open a route in the directory to edit its boarding points.</p>
+  <h2>Buses</h2>
+  {% for b in buses+[{}] %}
+    <details class="record">
+      <summary>{{b.identifier or 'Add bus'}} {% if b.id %} · {{b.capacity}} seats · {{'Operational' if b.enabled else 'Inactive'}}{% endif %}
+    </summary>
+    <form method="post" class="toolbar">{{csrf()}}<input type="hidden" name="kind" value="bus">
+      <input type="hidden" name="id" value="{{b.id}}">
+      <label>Bus identifier<input name="identifier" value="{{b.identifier}}" required>
+      </label>
+      <label>Capacity<input type="number" min="1" required name="capacity" value="{{b.capacity}}">
+      </label>
+      <label>
+        <input type="checkbox" name="enabled" {% if not b or b.enabled %}checked{% endif %}> Operational</label>
+        <button>Save bus</button>
+      </form>
+    </details>
+  {% endfor %}
+  <h2>Routes</h2>
+  {% for r in fleet+[{}] %}
+    <details class="record">
+      <summary>{{r.name or 'Add route'}} {% if r.id %} · {{r.identifier or 'Unassigned'}} · {{r.occupied}} reserved{% endif %}
+    </summary>
+    <form method="post" class="stack">{{csrf()}}<input type="hidden" name="kind" value="route">
+      <input type="hidden" name="id" value="{{r.id}}">
+      <label>Route name<input name="name" required value="{{r.name}}">
+      </label>
+      <label>Description<input name="description" value="{{r.description}}">
+      </label>
+      <label>College arrival<input type="time" name="arrival" value="{{r.arrival|hm if r else '08:40'}}" required>
+      </label>
+      <label>Fee (₹)<input name="fee" type="number" min="0" step=".01" required value="{{r.fee or 0}}">
+      </label>
+      <label>Assigned bus<select name="bus_id">
+        <option value="">Unassigned</option>
+        {% for b in buses %}
+          <option value="{{b.id}}" {% if r.bus_id==b.id %}selected{% endif %}>{{b.identifier}}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      <input type="checkbox" name="enabled" {% if not r or r.enabled %}checked{% endif %}> Operational</label>
+      <button>Save route</button>
+    </form>
+  </details>
+{% endfor %}
+<h2>Public stop catalogue</h2>
+<form class="toolbar">
+  <label>TGSRTC stop name<input name="stop" required value="{{request.args.get('stop','')}}">
+  </label>
+  <button>Search</button>
+</form>
+{% for stop in refs %}
+  <p>{{stop.name}} · {{stop.latitude}}, {{stop.longitude}}</p>
+{% else %}
+  {% if request.args.stop %}
+    <p>No matching reference stops.</p>
+  {% endif %}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+  <p>Transport desk workload and current seat reservations.</p>
+  <div class="facts">
+    {% set seats=fleet|sum(attribute='capacity') %}
+    {% set used=fleet|sum(attribute='occupied') %}
+    {% for label,value in [('Operational routes',fleet|length),('Active buses',active_buses),('Active passes',used),('Overall occupancy',('%d%%'|format(100*used/seats)) if seats else '—')] %}
+      <div>
+        <small>{{label}}</small>
+        <strong>{{value}}</strong>
+      </div>
+    {% endfor %}
+  </div>
+  <h2>Review queue</h2>
+  <div class="ledger">
+    {% for label,value in [('Pending applications',pending|selectattr('kind','equalto','Application')|list|length),('Payments awaiting verification',pending|selectattr('status','equalto','Awaiting payment')|list|length),('Pending service requests',pending|rejectattr('kind','equalto','Application')|list|length)] %}
+      <a href="/requests?{{['queue=applications','status=Awaiting+payment','queue=services'][loop.index0]}}">{{label}}<b>{{value}}</b>
+    </a>
+  {% endfor %}
+</div>
+<h2>Route occupancy</h2>
+<div class="scroll">
+  <table>
+    <tr>
+      <th>Route</th>
+      <th>Seats reserved</th>
+      <th>Capacity state</th>
+    </tr>
+    {% for r in fleet %}
+      <tr>
+        <td>
+          <a href="/routes/{{r.id}}">{{r.name}}</a>
+        </td>
+        <td>{{r.occupied}} / {{r.capacity}}</td>
+        <td>{{'Full' if r.occupied>=r.capacity else 'Near capacity' if r.occupied*100>=threshold*r.capacity else 'Available'}}</td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="3">No operational routes configured.</td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

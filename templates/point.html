@@ -1,0 +1,11 @@
+<form method="post" action="/fleet" class="toolbar">{{csrf()}}<input type="hidden" name="kind" value="point">
+  <input type="hidden" name="id" value="{{s.id if s}}">
+  <input type="hidden" name="route_id" value="{{route.id}}">
+  <label>Name<input required name="name" value="{{s.name if s}}">
+  </label>
+  <label>Sequence<input type="number" min="1" name="seq" required value="{{s.seq if s}}">
+  </label>
+  <label>Pickup<input type="time" required name="pickup" value="{{s.pickup|hm if s}}">
+  </label>
+  <button>Save point</button>
+</form>

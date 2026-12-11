@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% if history %}
+    {% set q=history[0] %}
+    <h2>Latest request</h2>
+    <p>{{q.kind}} · {{q.route}} · <strong>{{q.status}}</strong>
+  </p>
+  <p>Payment · {{q.payment}}. {% if q.status=='Awaiting payment' %}Present your receipt to the transport administrator for verification.{% elif q.status=='Awaiting approval' %}Your request is with the transport administrator.{% else %}{{q.decision or ''}}{% endif %}
+</p>
+<a href="/requests">View request history</a>
+{% endif %}
+{% for p in passes %}
+  <article class="pass" data-record>
+    <header>
+      <span>GoInfi · College bus pass</span>
+      <strong>{{'GP-%06d'|format(p.id)}}</strong>
+    </header>
+    <section>
+      <small>{{p.state}} · {{p.payment}} payment</small>
+      <h2>{{p.student}}</h2>
+      <p>{{p.roll}} · {{p.department}} · Year {{p.academic_year}}</p>
+      <dl>
+        {% for label,value in [('Route',p.route),('Bus',p.bus),('Boarding point',p.boarding),('Pickup',p.pickup|clock),('Issue date',p.issued),('Valid from',p.valid_from),('Expiry date',p.expires)] %}
+          <div>
+            <dt>{{label}}</dt>
+            <dd>{{value}}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </section>
+  </article>
+  {% if g.user.role=='Student' %}
+    <div class="actions">
+      <button class="secondary" data-print>Print pass</button>
+      {% if p.state!='Cancelled' and loop.first %}
+        {% for kind in ['Renewal','Cancellation'] %}
+          <form method="post" action="/requests" data-confirm="Submit this {{kind|lower}} request?">{{csrf()}}<input type="hidden" name="pass_id" value="{{p.id}}">
+            <button class="secondary" name="kind" value="{{kind}}">Request {{kind|lower}}</button>
+          </form>
+        {% endfor %}
+        {% if p.state=='Active' %}
+          <a href="/routes?pass_id={{p.id}}">Change route</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
+{% else %}
+  <p>No bus pass has been issued.</p>
+{% endfor %}
+{% if g.user.role=='Student' and (not passes or passes[0].state!='Active') %}
+  <a class="button" href="/routes">Explore routes and apply</a>
+{% endif %}
+{% include "pager.html" %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{{g.user.name}}</h2>
+  <p>{{g.user.roll}} · {{g.user.department}} · Year {{g.user.academic_year}}</p>
+  <form method="post" class="stack">{{csrf()}}<label>Contact email<input name="email" type="email" value="{{g.user.email}}" required>
+  </label>
+  <button>Save contact details</button>
+</form>
+{% endblock %}

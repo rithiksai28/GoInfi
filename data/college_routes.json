@@ -1,0 +1,810 @@
+[
+  {
+    "name": "JNTU",
+    "description": "Via Balanagar, Bowenpally & ECIL",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "JNTU",
+        "pickup": "07:00"
+      },
+      {
+        "name": "Kukatpally VV Nagar",
+        "pickup": "07:00"
+      },
+      {
+        "name": "Kukatpally",
+        "pickup": "07:05"
+      },
+      {
+        "name": "Kukatpally BJP Office",
+        "pickup": "07:05"
+      },
+      {
+        "name": "Moosapet Y Junction",
+        "pickup": "07:10"
+      },
+      {
+        "name": "Balanagar X Road",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Balanagar Ferozguda",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Bowenpally PS",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Bowenpally Ashok Garden",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Bowenpally Market",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Trimulgheery LIC Office",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Trimulgheery X Road",
+        "pickup": "07:40"
+      }
+    ]
+  },
+  {
+    "name": "Suchitra X Road",
+    "description": "Via Alwal & Neredmet X Road",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Suchitra X Road",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Alwal Loyola College",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Alwal IG Statue",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Alwal",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Lothukunta",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Lalbazar",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Ramakrishnapuram",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Neredmet X Road",
+        "pickup": "07:45"
+      },
+      {
+        "name": "Vayupuri",
+        "pickup": "07:45"
+      }
+    ]
+  },
+  {
+    "name": "Mirjalguda",
+    "description": "Via Sainath Puram & ECIL",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Mettuguda Rly Hospital",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Lallaguda Under Pass",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Mirjalguda",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Malkajgiri",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Malkajgiri Anutex",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Malkajgiri RK Nagar",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Anand Bagh",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Krupa Complex",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Sainath Puram",
+        "pickup": "07:45"
+      },
+      {
+        "name": "AS Rao Nagar Sarada",
+        "pickup": "07:50"
+      },
+      {
+        "name": "ECIL ETDC",
+        "pickup": "07:55"
+      },
+      {
+        "name": "ECIL X Road",
+        "pickup": "08:00"
+      },
+      {
+        "name": "Kushaiguda",
+        "pickup": "08:00"
+      },
+      {
+        "name": "Chakripuram",
+        "pickup": "08:05"
+      },
+      {
+        "name": "Nagaram",
+        "pickup": "08:10"
+      }
+    ]
+  },
+  {
+    "name": "Yapral Water Tank",
+    "description": "Via Sainkpuri X Road & ECIL",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Yapral Water Tank",
+        "pickup": "07:40"
+      },
+      {
+        "name": "5th Avenue Church",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Sainikpuri 5th Avenue",
+        "pickup": "07:45"
+      },
+      {
+        "name": "Sainikpuri X Road",
+        "pickup": "07:45"
+      },
+      {
+        "name": "AS Rao Nagar",
+        "pickup": "07:50"
+      },
+      {
+        "name": "ECIL Radhika",
+        "pickup": "07:55"
+      },
+      {
+        "name": "Saketh Road",
+        "pickup": "08:00"
+      },
+      {
+        "name": "Dammaiguda",
+        "pickup": "08:05"
+      }
+    ]
+  },
+  {
+    "name": "Boduppal",
+    "description": "Via Uppal Depot & Annojiguda",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Boduppal",
+        "pickup": "07:55"
+      },
+      {
+        "name": "Uppal Depot",
+        "pickup": "08:05"
+      },
+      {
+        "name": "Canara Nagar",
+        "pickup": "08:05"
+      },
+      {
+        "name": "Medipally",
+        "pickup": "08:10"
+      },
+      {
+        "name": "Chengicherla X Road",
+        "pickup": "08:10"
+      },
+      {
+        "name": "Narapally",
+        "pickup": "08:15"
+      },
+      {
+        "name": "Jodimetla",
+        "pickup": "08:20"
+      },
+      {
+        "name": "Anojiguda",
+        "pickup": "08:20"
+      }
+    ]
+  },
+  {
+    "name": "Dilsukhnagar",
+    "description": "Via LB Nagar & Nagole-Bandlaguda",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Moosarambagh TV Tower",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Dilsukhnagar",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Chaitanyapuri",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Kothapet",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Kothapet Telephone Colony",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Ashtalakshmi Arch",
+        "pickup": "07:35"
+      },
+      {
+        "name": "RR Court",
+        "pickup": "07:35"
+      },
+      {
+        "name": "LB Nagar X Road",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Kamineni Hospital",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Alkapuri - Rock Town",
+        "pickup": "07:45"
+      },
+      {
+        "name": "Alkapuri",
+        "pickup": "07:45"
+      },
+      {
+        "name": "Nagole X Road",
+        "pickup": "07:45"
+      },
+      {
+        "name": "Nagole - Bandlaguda",
+        "pickup": "07:50"
+      }
+    ]
+  },
+  {
+    "name": "I S Sadan",
+    "description": "Via Chintalkunta & Pedda Amberpet",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "IS Sadan",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Champapet",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Karmanghat",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Sagar X Road",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Chintalkunta Checkpost",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Auto Nagar Sushma",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Auto Nagar",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Bhagya Latha",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Hayatnagar Bus Depot",
+        "pickup": "07:50"
+      },
+      {
+        "name": "Hayatnagar Bus Stand",
+        "pickup": "07:50"
+      },
+      {
+        "name": "Pedda Amberpet",
+        "pickup": "07:55"
+      }
+    ]
+  },
+  {
+    "name": "Owaisi Hospital",
+    "description": "Via Hastinapuram & Kuntloor",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Balapur X Road",
+        "pickup": "07:10"
+      },
+      {
+        "name": "Midhani X Road",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Owaisi Hospital",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Manda Mallamma Function Hall",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Gayatri nagar X Road",
+        "pickup": "07:20"
+      },
+      {
+        "name": "TKR Kamman",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Hastinapuram",
+        "pickup": "07:30"
+      },
+      {
+        "name": "BN Reddy Nagar",
+        "pickup": "07:35"
+      },
+      {
+        "name": "NGO's Colony",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Vanasthalipuram",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Panama Godown",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Hayatnagar Mother Dairy",
+        "pickup": "07:55"
+      },
+      {
+        "name": "Hayatnagar Kuntloor",
+        "pickup": "07:55"
+      },
+      {
+        "name": "Pasumamula",
+        "pickup": "08:00"
+      },
+      {
+        "name": "Shivareddy Guda X Road",
+        "pickup": "08:25"
+      }
+    ]
+  },
+  {
+    "name": "Nanal Nagar",
+    "description": "Via Himayatnagar & Vidyanagar",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Nanal Nagar",
+        "pickup": "07:00"
+      },
+      {
+        "name": "Mehdipatnam",
+        "pickup": "07:00"
+      },
+      {
+        "name": "NMDC",
+        "pickup": "07:05"
+      },
+      {
+        "name": "Mahavir Hospital",
+        "pickup": "07:10"
+      },
+      {
+        "name": "Lakdikapul",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Telephone Bhavan",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Liberty",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Himayatnagar",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Narayanaguda Flyover Entry",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Fever Hospital",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Nallakunta",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Shankarmutt",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Vidyanagar",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Shivam Subway",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Shivam Bakers Q",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Shivam Road",
+        "pickup": "07:35"
+      }
+    ]
+  },
+  {
+    "name": "Indira Park",
+    "description": "Via Seetafalmandi & Habsiguda",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Indira Park",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Ashok Nagar X Road",
+        "pickup": "07:15"
+      },
+      {
+        "name": "RTC X Road",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Golkonda X Road",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Musheerabad Raja Delux",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Musheerabad X Road",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Gandhi Hospital",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Chilkalguda X Road",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Seetafalmandi",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Tarnaka Water Tank",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Tarnaka RTC Pushpak",
+        "pickup": "07:45"
+      },
+      {
+        "name": "Habsiguda X Roads",
+        "pickup": "07:50"
+      }
+    ]
+  },
+  {
+    "name": "Erragadda",
+    "description": "Via Begumpet & Moulali Colony",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Moti Nagar",
+        "pickup": "07:05"
+      },
+      {
+        "name": "Erragadda",
+        "pickup": "07:15"
+      },
+      {
+        "name": "ESI",
+        "pickup": "07:15"
+      },
+      {
+        "name": "SR Nagar",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Ameerpet",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Green Lands",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Begumpet Life Style",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Begumpet HPS",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Begumpet Prakash Nagar",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Begumpet Rasoolpura",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Anand Theater",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Paradise",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Patny",
+        "pickup": "07:35"
+      },
+      {
+        "name": "St Ann's High School",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Sangeeth",
+        "pickup": "07:40"
+      },
+      {
+        "name": "RailNilayam",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Mettuguda",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Tarnaka White House",
+        "pickup": "07:45"
+      },
+      {
+        "name": "Lalapet",
+        "pickup": "07:50"
+      },
+      {
+        "name": "ZTC Bus Stop",
+        "pickup": "07:50"
+      },
+      {
+        "name": "NTR Statue HB Colony",
+        "pickup": "07:55"
+      },
+      {
+        "name": "Moulali HB Colony",
+        "pickup": "07:55"
+      },
+      {
+        "name": "Moulali SP Nagar",
+        "pickup": "07:55"
+      }
+    ]
+  },
+  {
+    "name": "Chaderghat TRPS",
+    "description": "Via 6 No. X Road",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Chadarghat TRPS",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Tourist Hotel",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Barkatpura Chaman",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Fever Hospital",
+        "pickup": "07:25"
+      },
+      {
+        "name": "6 No. X Road",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Amberpet",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Amberpet Irani Hotel",
+        "pickup": "07:35"
+      },
+      {
+        "name": "Ramanthapur TV Studio",
+        "pickup": "07:40"
+      },
+      {
+        "name": "Ramanthapur HPS",
+        "pickup": "07:40"
+      }
+    ]
+  },
+  {
+    "name": "Jubliee Hills",
+    "description": "Via Begumpet & Karkhana",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Jubliee Hills Checkpost",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Krishna Nagar",
+        "pickup": "07:15"
+      },
+      {
+        "name": "Srinagar Colony",
+        "pickup": "07:20"
+      },
+      {
+        "name": "TV 9",
+        "pickup": "07:20"
+      },
+      {
+        "name": "Pulla Reddy Sweets",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Karkhana",
+        "pickup": "07:40"
+      }
+    ]
+  },
+  {
+    "name": "Kompally",
+    "description": "Via Dairy Farm & ECIL",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Kompally",
+        "pickup": "07:00"
+      },
+      {
+        "name": "Dairy Farm Road",
+        "pickup": "07:25"
+      },
+      {
+        "name": "Nagaram",
+        "pickup": "08:10"
+      },
+      {
+        "name": "Rampally X Road",
+        "pickup": "08:15"
+      },
+      {
+        "name": "RL Nagar",
+        "pickup": "08:20"
+      },
+      {
+        "name": "Rampally",
+        "pickup": "08:25"
+      }
+    ]
+  },
+  {
+    "name": "Nacharam",
+    "description": "Via Dairy Farm & ECIL",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Survey of India",
+        "pickup": "07:30"
+      },
+      {
+        "name": "Habsiguda St No 8",
+        "pickup": "07:45"
+      },
+      {
+        "name": "Nacharam HMT Nagar",
+        "pickup": "07:55"
+      },
+      {
+        "name": "Nacharam",
+        "pickup": "07:55"
+      },
+      {
+        "name": "Nacharam X Road",
+        "pickup": "08:00"
+      },
+      {
+        "name": "Nacharam DPS",
+        "pickup": "08:00"
+      },
+      {
+        "name": "Mallapur",
+        "pickup": "08:05"
+      },
+      {
+        "name": "Cherlapally X Road",
+        "pickup": "08:10"
+      }
+    ]
+  },
+  {
+    "name": "Uppal",
+    "description": "",
+    "arrival": "08:40",
+    "stops": [
+      {
+        "name": "Uppal Gandhi Statue",
+        "pickup": "07:55"
+      },
+      {
+        "name": "Uppal Cine Verse Multiplex",
+        "pickup": "08:00"
+      },
+      {
+        "name": "Peerjadiguda Kamman",
+        "pickup": "08:05"
+      }
+    ]
+  }
+]

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+  <p>{{route.description}}</p>
+  <div class="facts">
+    <div>
+      <small>College arrival</small>{{route.arrival|clock}}</div>
+      <div>
+        <small>Demonstration fee</small>{{route.fee|rupees}}</div>
+        <div>
+          <small>Available seats</small>{{route.capacity-route.occupied if route.enabled and route.bus_enabled else 'Out of service'}}</div>
+        </div>
+        {% if transfer_fee!=none %}
+          <p>Additional route-change fee · <strong>{{transfer_fee|rupees}}</strong>
+        </p>
+      {% endif %}
+      {% if blocked %}
+        <p>{{blocked}}</p>
+      {% endif %}
+      {% if not blocked and g.user.role=='Student' and route.enabled and route.bus_enabled and route.fee!=none and stops %}
+        <h2>{{'Request route change' if request.args.get('pass_id') else 'Apply for a bus pass'}}</h2>
+        <form class="toolbar" method="post" action="/requests" data-confirm="Submit this route and boarding point for review?">{{csrf()}}<input type="hidden" name="kind" value="{{'Route change' if request.args.get('pass_id') else 'Application'}}">
+          <input type="hidden" name="pass_id" value="{{request.args.get('pass_id','')}}">
+          <input type="hidden" name="route_id" value="{{route.id}}">
+          <label>Boarding point and pickup<select name="point_id" required>
+            <option value="">Select a boarding point</option>
+            {% for s in stops %}
+              <option value="{{s.id}}">{{s.name}} · {{s.pickup|clock}}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button>Submit request</button>
+      </form>
+    {% endif %}
+    <h2>Pickup sequence</h2>
+    <ol class="timeline">
+      {% for s in stops %}
+        <li>
+          <time>{{s.pickup|clock}}</time>
+          <strong>{{s.name}}</strong>
+          {% if g.user.role=='Administrator' %}
+            <details>
+              <summary>Edit point</summary>
+              {% include 'point.html' %}
+            </details>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+    {% if g.user.role=='Administrator' %}
+      <h2>Add boarding point</h2>
+      {% include 'point.html' %}
+    {% endif %}
+  {% endblock %}
