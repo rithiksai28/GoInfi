@@ -62,6 +62,8 @@ One operational bus serves at most one route. A pass reserves a seat from its va
 
 ## Production and recovery
 
+For the GitHub, Vercel and managed MySQL deployment, follow [the Vercel deployment guide](VERCEL_DEPLOYMENT.md). The Gunicorn command below applies to a standalone Linux host.
+
 Use a Linux host with persistent MySQL, a private database connection and an HTTPS reverse proxy. Configure production secrets through the hosting environment. Set PRODUCTION=1 for secure session cookies. Keep SECRET_KEY persistent across restarts. Install the requirements in a Linux virtual environment, initialise with the setup account, and run with the restricted application credentials.
 
 ```sh

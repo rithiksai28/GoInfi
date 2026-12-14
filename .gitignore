@@ -1,4 +1,16 @@
 .env
+.env.*
+!.env.example
+.vercel/
+*.key
+*.pem
+!certs/provider-ca.pem
+*.p12
+*.pfx
+*.dump
+*.sql.gz
+*-backup.sql
+*.sql.bak
 .venv/
 __pycache__/
 *.pyc

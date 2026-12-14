@@ -18,4 +18,4 @@ System sans-serif type keeps the application independent of remote fonts. Page h
 - One compact document per pass. Print styles isolate the selected pass.
 - A stacked horizontal occupancy chart backed by the report's accessible data table.
 
-Use the CSS tokens in static/app.css for changes to shared colour and spacing. Keep account access, errors, empty states and concrete next actions visible. The sign-in form and registration form use the same narrow column and wordmark as each other.
+Use the CSS tokens in public/static/app.css for changes to shared colour and spacing. Keep account access, errors, empty states and concrete next actions visible. The sign-in form and registration form use the same narrow column and wordmark as each other.

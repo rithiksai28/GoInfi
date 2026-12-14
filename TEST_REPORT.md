@@ -1,5 +1,13 @@
 # GoInfi verification record
 
+## Vercel preparation · December 14, 2026
+
+All 11 local tests passed against a fresh MySQL instance configured to require TLS. The client trusted a temporary test CA and verified the server hostname. Connecting by an address absent from the certificate failed identity verification. Six pass records survived a clean stop and restart of that instance. The temporary instance was stopped after testing.
+
+The eight workflow tests covered both roles, manual receipt verification, rejection and approval, concurrent allocation, service requests, reports and exports. Three deployment tests checked local template and asset delivery, hosted configuration guards, remote TLS options and timeouts. A separate production-mode import rendered the login form with Secure, HttpOnly and SameSite=Lax on the session cookie. Windows HTTP smoke tests received 200 for login, CSS and JavaScript. All four relocated assets matched their committed contents after normalising line endings.
+
+Linux x86-64 Python 3.13 dependency wheels measured 166.6 MB uncompressed. This is a dependency estimate. Actual Vercel build size, CDN routing, managed-provider connectivity and public HTTPS behaviour require the selected hosting environments. See [the deployment guide](VERCEL_DEPLOYMENT.md) for settings, repository audit scope and acceptance steps.
+
 Executed December 11, 2026 on Windows with Python 3.13, Flask 3.1.3 and MySQL Community Server 8.0.46. Testing used a separate InnoDB instance bound to 127.0.0.1 and a dedicated goinfi_test database. Connection attempts to the existing local service without configured application credentials were denied. No operations were performed on institutional or production data.
 
 ## Functional checks

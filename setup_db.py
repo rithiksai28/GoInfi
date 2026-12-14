@@ -12,6 +12,18 @@ ROOT = Path(__file__).resolve().parent
 
 
 def setup(action):
+    if action == "admin":
+        email = input("Administrator email: ").strip().lower()
+        password = getpass("Password (12 or more characters): ")
+        if "@" not in email or len(password) < 12 or password != getpass("Confirm password: "):
+            raise ValueError("Check email and both password entries.")
+        # A human entering credentials must not hold the fleet allocation lock.
+        with transaction() as db:
+            db.execute(
+                "INSERT INTO users(name,email,password_hash,role) VALUES(%s,%s,%s,'Administrator')",
+                ("Transport administrator", email, generate_password_hash(password)),
+            )
+        return
     with transaction(lock=action != "init") as db:
         if action == "init":
             for statement in (ROOT / "schema.sql").read_text().split(";"):
@@ -35,15 +47,6 @@ def setup(action):
                         for i, s in enumerate(route["stops"], 1)
                     ],
                 )
-        elif action == "admin":
-            email = input("Administrator email: ").strip().lower()
-            password = getpass("Password (12 or more characters): ")
-            if "@" not in email or len(password) < 12 or password != getpass("Confirm password: "):
-                raise ValueError("Check email and both password entries.")
-            db.execute(
-                "INSERT INTO users(name,email,password_hash,role) VALUES(%s,%s,%s,'Administrator')",
-                ("Transport administrator", email, generate_password_hash(password)),
-            )
         elif action == "demo":
             db.execute(
                 "SELECT id,source_number FROM routes WHERE source_number IS NOT NULL AND bus_id IS NULL AND fee IS NULL"

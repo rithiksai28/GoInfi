@@ -19,16 +19,24 @@ from flask import (
 )
 from mysql.connector import Error, IntegrityError
 from werkzeug.security import check_password_hash, generate_password_hash
-from database import transaction, rows, one
+from database import transaction, rows, one, production, connection_options
 from workflow import decide, submit, require, money
 from reports import REQUESTS, PASSES, REPORTS
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
+if production():
+    connection_options()  # Validate configuration without opening a database connection.
+    if app.debug:
+        raise RuntimeError("Disable Flask debug mode for hosted deployments.")
+    if not 1 <= int(os.getenv("PASS_DAYS", "180")) <= 36500:
+        raise RuntimeError("PASS_DAYS must be between 1 and 36500.")
+    if not 1 <= int(os.getenv("CAPACITY_WARNING", "80")) <= 100:
+        raise RuntimeError("CAPACITY_WARNING must be between 1 and 100.")
 app.config.update(
     SECRET_KEY=os.environ["SECRET_KEY"],
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
-    SESSION_COOKIE_SECURE=os.getenv("PRODUCTION") == "1",
+    SESSION_COOKIE_SECURE=production(),
     PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
     MAX_CONTENT_LENGTH=65536,
 )
@@ -73,6 +81,14 @@ def identify():
                 "SELECT id,name,email,role,roll,department,academic_year FROM users WHERE id=%s",
                 (session["user"],),
             )
+
+
+@app.after_request
+def private_pages(response):
+    if request.endpoint != "static":
+        response.headers["Cache-Control"] = "private, no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
 
 
 def protected(role=None):
@@ -167,7 +183,10 @@ def db_error(error):
 def login():
     if request.method == "POST":
         address = email()
-        client = hashlib.sha256((request.remote_addr or "local").encode()).hexdigest()
+        ip = request.remote_addr or "local"
+        if os.getenv("VERCEL") == "1":
+            ip = request.headers.get("X-Vercel-Forwarded-For") or ip
+        client = hashlib.sha256(ip.encode()).hexdigest()
         with transaction(True) as db:
             db.execute("DELETE FROM login_limits WHERE started<DATE_SUB(NOW(),INTERVAL 10 MINUTE)")
             limit = one(db, "SELECT attempts FROM login_limits WHERE client=%s", (client,))
