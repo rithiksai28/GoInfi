@@ -1,4 +1,5 @@
 import os
+import re
 from decimal import Decimal, InvalidOperation
 from database import one
 
@@ -78,7 +79,7 @@ def submit(db, student, kind, route_id, point_id, pass_id):
         if kind == "Route change":
             fee = max(0, fee - one(db, "SELECT fee FROM routes WHERE id=%s", (original,))["fee"])
     status = (
-        "Awaiting payment" if fee or kind in ("Application", "Renewal") else "Awaiting approval"
+        "Awaiting payment" if fee else "Awaiting approval"
     )
     db.execute(
         "INSERT INTO requests(student_id,kind,pass_id,route_id,point_id,original_route_id,required_fee,status) VALUES(%s,%s,%s,%s,%s,%s,%s,%s)",
@@ -86,17 +87,33 @@ def submit(db, student, kind, route_id, point_id, pass_id):
     )
 
 
+def submit_payment(db, student, request_id, reference):
+    item = one(db, "SELECT * FROM requests WHERE id=%s AND student_id=%s", (request_id, student))
+    require(item and item["status"] == "Awaiting payment" and item["required_fee"] > 0,
+            "This request cannot accept payment details.")
+    reference = reference.strip()
+    require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{2,99}", reference),
+            "Use 3 to 100 letters, numbers, dots, underscores or hyphens.")
+    require(not one(db, "SELECT id FROM payment_submissions WHERE request_id=%s AND status<>'Rejected'", (request_id,)),
+            "Payment details have already been submitted.")
+    require(not one(db, "SELECT request_id FROM payments WHERE receipt=%s OR request_id=%s", (reference, request_id)),
+            "Payment already recorded or reference already used.")
+    db.execute("INSERT INTO payment_submissions(request_id,reference,amount) VALUES(%s,%s,%s)",
+               (request_id, reference, item["required_fee"]))
+
+
 def decide(db, actor, request_id, action, form):
     item = one(db, "SELECT * FROM requests WHERE id=%s", (request_id,))
     require(item and item["status"] in PENDING, "This request is already closed or unavailable.")
-    if action == "verify":
-        require(item["status"] == "Awaiting payment", "Payment is already settled.")
-        amount = money(form.get("amount"))
-        receipt = form.get("receipt", "").strip()
-        require(
-            amount == item["required_fee"] and 0 < len(receipt) <= 100,
-            "Enter the exact required fee and a receipt reference.",
-        )
+    if action in ("verify", "reject-payment"):
+        require(item["status"] == "Awaiting payment", "Payment review is closed.")
+        submission = one(db, "SELECT * FROM payment_submissions WHERE request_id=%s AND status='Pending'", (request_id,))
+        require(submission and submission["amount"] == item["required_fee"], "No matching pending submission.")
+        db.execute("UPDATE payment_submissions SET status=%s,reviewed_by=%s,reviewed_at=NOW() WHERE id=%s",
+                   ("Verified" if action == "verify" else "Rejected", actor, submission["id"]))
+        if action == "reject-payment":
+            return
+        amount, receipt = submission["amount"], submission["reference"]
         db.execute(
             "INSERT INTO payments(request_id,amount,receipt,verifier) VALUES(%s,%s,%s,%s)",
             (request_id, amount, receipt, actor),
@@ -108,7 +125,10 @@ def decide(db, actor, request_id, action, form):
     if action == "reject":
         require(0 < len(reason) <= 255, "Give a short reason for rejection.")
     else:
-        require(item["status"] == "Awaiting approval", "Verify the payment first.")
+        require(item["status"] == "Awaiting approval" or item["required_fee"] == 0, "Verify the payment first.")
+        if item["required_fee"] > 0:
+            require(one(db, "SELECT request_id FROM payments WHERE request_id=%s AND amount=%s",
+                        (request_id, item["required_fee"])), "Verified payment required.")
         kind = item["kind"]
         pid = item["pass_id"]
         if kind != "Cancellation":

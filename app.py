@@ -20,7 +20,7 @@ from flask import (
 from mysql.connector import Error, IntegrityError
 from werkzeug.security import check_password_hash, generate_password_hash
 from database import transaction, rows, one, production, connection_options
-from workflow import decide, submit, require, money
+from workflow import decide, submit, submit_payment, require, money
 from reports import REQUESTS, PASSES, REPORTS
 
 app = Flask(__name__, static_folder="public/static", static_url_path="/static")
@@ -219,22 +219,40 @@ def login():
 def register():
     if request.method == "POST":
         password = request.form.get("password", "")
-        require(
-            10 <= len(password) <= 200 and password == request.form.get("confirm"),
-            "Enter matching passwords of 10 to 200 characters.",
-        )
-        with transaction() as db:
-            db.execute(
-                "INSERT INTO users(name,email,password_hash,role,roll,department,academic_year) VALUES(%s,%s,%s,'Student',%s,%s,%s)",
-                (
-                    field("name"),
-                    email(),
-                    generate_password_hash(password),
-                    field("roll", 40),
-                    field("department", 80),
-                    positive_integer("academic_year", 6),
-                ),
-            )
+        errors = {}
+        if not 10 <= len(password) <= 200:
+            errors["password"] = "Password must contain 10 to 200 characters."
+        if password != request.form.get("confirm"):
+            errors["confirm"] = "Passwords do not match."
+        try:
+            if errors:
+                raise ValueError("Check the highlighted fields.")
+            with transaction() as db:
+                db.execute(
+                    "INSERT INTO users(name,email,password_hash,role,roll,department,academic_year) VALUES(%s,%s,%s,'Student',%s,%s,%s)",
+                    (
+                        field("name"),
+                        email(),
+                        generate_password_hash(password),
+                        field("roll", 40),
+                        field("department", 80),
+                        positive_integer("academic_year", 6),
+                    ),
+                )
+        except (ValueError, IntegrityError) as error:
+            if isinstance(error, IntegrityError):
+                if error.errno != 1062:
+                    raise
+                with transaction() as db:
+                    for key in ("email", "roll"):
+                        if one(db, f"SELECT id FROM users WHERE {key}=%s",
+                               (request.form.get(key, "").strip(),)):
+                            errors[key] = f"{'Email address' if key == 'email' else 'Roll number'} is already registered."
+                message = "Check your registration details."
+            else:
+                message = str(error)
+            return render_template("auth.html", title="Create a student account",
+                                   errors=errors, message=message), 400
         flash("Account created. Sign in to choose your route.")
         return redirect(url_for("login"))
     return render_template("auth.html", title="Create a student account")
@@ -399,12 +417,30 @@ def requests_page():
     )
 
 
+@app.route("/requests/<int:rid>/payment", methods=["GET", "POST"])
+@protected("Student")
+def payment_form(rid):
+    with transaction(request.method == "POST") as db:
+        item = one(db, REQUESTS + " WHERE q.id=%s AND q.student_id=%s", (rid, g.user["id"]))
+        if not item:
+            abort(404)
+        if request.method == "POST":
+            submit_payment(db, g.user["id"], rid, request.form.get("reference", ""))
+            flash("Demonstration reference submitted for review.")
+            return redirect(url_for("requests_page"))
+        return render_template("payment.html", title="Demonstration payment", q=item)
+
+
 @app.post("/review/<int:rid>/<action>")
 @protected("Administrator")
 def review(rid, action):
     with transaction(True) as db:
-        decide(db, g.user["id"], rid, action, request.form)
-        audit(db, action, rid)
+        if action == "verify":
+            abort(400)
+        actions = ("verify", "approve") if action == "verify-approve" else (action,)
+        for decision in actions:
+            decide(db, g.user["id"], rid, decision, request.form)
+            audit(db, decision, rid)
     flash("Review saved.")
     return redirect(url_for("requests_page"))
 
@@ -597,7 +633,8 @@ def reports():
     if name not in REPORTS:
         abort(404)
     with transaction() as db:
-        records = rows(db, REPORTS[name])
+        params = (int(os.getenv("CAPACITY_WARNING", "80")),) if name == "Route demand" else ()
+        records = rows(db, REPORTS[name], params)
         columns = list(db.column_names)
     fmt = request.args.get("format")
     if fmt in ("csv", "xlsx"):

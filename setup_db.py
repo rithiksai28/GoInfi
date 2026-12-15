@@ -6,7 +6,7 @@ from pathlib import Path
 from getpass import getpass
 from werkzeug.security import generate_password_hash
 from database import one, transaction
-from workflow import submit, decide
+from workflow import submit, submit_payment, decide
 
 ROOT = Path(__file__).resolve().parent
 
@@ -91,15 +91,17 @@ def setup(action):
                         f"EXPO-{number:03}",
                     ),
                 )
-                submit(db, db.lastrowid, "Application", route["id"], route["point"], None)
+                student_id = db.lastrowid
+                submit(db, student_id, "Application", route["id"], route["point"], None)
                 request_id = db.lastrowid
                 if number <= 2:
+                    submit_payment(db, student_id, request_id, f"EXPO-RECEIPT-{number}")
                     decide(
                         db,
                         admin["id"],
                         request_id,
                         "verify",
-                        dict(amount=route["fee"], receipt=f"EXPO-RECEIPT-{number}"),
+                        {},
                     )
                 if number == 1:
                     decide(db, admin["id"], request_id, "approve", {})

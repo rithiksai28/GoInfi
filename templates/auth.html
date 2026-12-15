@@ -1,29 +1,33 @@
 {% extends 'base.html' %}
 {% block content %}
+  {% set errors = errors|default({}) %}
+  {% if message %}<p role="alert">{{message}}</p>{% endif %}
   <form method="post" class="stack">{{csrf()}}
   {% if request.endpoint=='register' %}
-    <label>Full name<input name="name" autocomplete="name" required>
+    <label>Full name<input name="name" value="{{request.form.get('name','') if request.endpoint=='register' else ''}}" autocomplete="name" required>
     </label>
     <div class="pair">
-      <label>Roll number<input name="roll" required>
-      </label>
-      <label>Academic year<input name="academic_year" type="number" min="1" max="6" required>
+      <label>Roll number<input name="roll" value="{{request.form.get('roll','') if request.endpoint=='register' else ''}}" required>
+      {% if errors.get("roll") %}<small role="alert">{{errors["roll"]}}</small>{% endif %}</label>
+      <label>Academic year<input name="academic_year" value="{{request.form.get('academic_year','') if request.endpoint=='register' else ''}}" type="number" min="1" max="6" required>
       </label>
     </div>
-    <label>Department<input name="department" required>
+    <label>Department<input name="department" value="{{request.form.get('department','') if request.endpoint=='register' else ''}}" required>
     </label>
   {% endif %}
-  <label>Email address<input type="email" name="email" autocomplete="username" required>
-  </label>
+  <label>Email address<input type="email" name="email" value="{{request.form.get('email','') if request.endpoint=='register' else ''}}" autocomplete="username" required>
+  {% if errors.get("email") %}<small role="alert">{{errors["email"]}}</small>{% endif %}</label>
   <label>Password<span class="password">
-    <input type="password" name="password" autocomplete="{{'current-password' if request.endpoint=='login' else 'new-password'}}" required>
+    <input type="password" name="password" {% if request.endpoint=='register' %}aria-describedby="password-feedback"{% endif %} autocomplete="{{'current-password' if request.endpoint=='login' else 'new-password'}}" required>
     <button type="button" class="text" data-toggle>Show</button>
   </span>
+  {% if request.endpoint=='register' %}<small id="password-feedback" aria-live="polite">{{errors.get("password","")}}</small>{% endif %}
 </label>
 {% if request.endpoint=='register' %}
-  <label>Confirm password<input type="password" name="confirm" autocomplete="new-password" required>
+  <label>Confirm password<input type="password" name="confirm" aria-describedby="confirm-feedback" autocomplete="new-password" required>
   </label>
-  <small>Use at least 10 characters.</small>
+  <small id="confirm-feedback" aria-live="polite">{{errors.get("confirm","")}}</small>
+  <small>Use 10 to 200 characters.</small>
 {% endif %}
 <button>{{title}}</button>
 </form>

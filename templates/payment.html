@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<p>Demonstration payment submission only. No real money is transferred or verified through this application.</p>
+<p>{{q.student}} ? Request #{{q.id}} ? {{q.route}} ? {{q.boarding}}</p>
+<p>Payment mode ? Demonstration / Manual Reference</p>
+<p>{{q.status}} ? {{q.payment}}</p>
+<p>Amount ? {{q.required_fee|rupees}}</p>
+{% if q.status=='Awaiting payment' and q.required_fee>0 and q.payment in ['Not submitted','Reference rejected'] %}
+<form method="post" class="stack">{{csrf()}}
+<label>Transaction reference<input name="reference" required minlength="3" maxlength="100" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,99}"></label>
+<button>Submit Payment Details</button></form>
+{% endif %}
+<a href="{{url_for('requests_page')}}">My requests</a>
+{% endblock %}

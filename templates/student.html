@@ -5,7 +5,7 @@
     <h2>Latest request</h2>
     <p>{{q.kind}} · {{q.route}} · <strong>{{q.status}}</strong>
   </p>
-  <p>Payment · {{q.payment}}. {% if q.status=='Awaiting payment' %}Present your receipt to the transport administrator for verification.{% elif q.status=='Awaiting approval' %}Your request is with the transport administrator.{% else %}{{q.decision or ''}}{% endif %}
+  <p>Payment · {{q.payment}}. {% if q.status=='Awaiting payment' %} {% if q.payment=='Reference submitted' %}Awaiting administrator verification.{% elif q.required_fee>0 %}<a href="{{url_for('payment_form',rid=q.id)}}">Proceed to Payment</a>{% endif %}{% elif q.status=='Awaiting approval' %}Your request is with the transport administrator.{% else %}{{q.decision or ''}}{% endif %}
 </p>
 <a href="/requests">View request history</a>
 {% endif %}

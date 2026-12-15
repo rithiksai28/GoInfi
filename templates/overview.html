@@ -13,8 +13,8 @@
   </div>
   <h2>Review queue</h2>
   <div class="ledger">
-    {% for label,value in [('Pending applications',pending|selectattr('kind','equalto','Application')|list|length),('Payments awaiting verification',pending|selectattr('status','equalto','Awaiting payment')|list|length),('Pending service requests',pending|rejectattr('kind','equalto','Application')|list|length)] %}
-      <a href="/requests?{{['queue=applications','status=Awaiting+payment','queue=services'][loop.index0]}}">{{label}}<b>{{value}}</b>
+    {% for label,value in [('Pending applications',pending|selectattr('kind','equalto','Application')|list|length),('Payments awaiting verification',pending|selectattr('payment','equalto','Reference submitted')|list|length),('Pending service requests',pending|rejectattr('kind','equalto','Application')|list|length)] %}
+      <a href="/requests?{{['queue=applications','payment=Reference+submitted','queue=services'][loop.index0]}}">{{label}}<b>{{value}}</b>
     </a>
   {% endfor %}
 </div>

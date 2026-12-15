@@ -10,6 +10,11 @@
   <button>View report</button>
 </form>
 <h2>{{name}}</h2>
+{% if name=='Route demand' %}
+<p>Current demand counts each student once per destination among open applications and incoming route changes. Pending requests counts those requests. Active passengers already hold a valid seat.</p>
+{% elif name=='Renewals' %}
+<p>Expiring passes are valid today and expire within 30 days, including today. Each pass shows its latest renewal request. Awaiting payment and awaiting approval are pending renewals.</p>
+{% endif %}
 <div class="actions">
   <a href="{{url_for('reports',name=name,format='csv')}}">Export CSV</a>
   <a href="{{url_for('reports',name=name,format='xlsx')}}">Export Excel</a>

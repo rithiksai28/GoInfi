@@ -47,7 +47,7 @@ Open **http://127.0.0.1:5000**. Use the same sign-in screen for both roles. Repe
 ## Expo walkthrough
 
 1. Register a student. Search the directory by route or boarding location, open the timetable and submit a boarding point.
-2. Sign in as administrator in a different browser profile. Open the request register, expand the application and verify the exact fee with a unique demonstration receipt.
+2. Open the application in My requests, choose Proceed to Payment and submit a unique fictional reference. In a separate administrator session, open the request register and verify or reject the submitted demonstration reference.
 3. Approve the application separately. Check route occupancy, open the student’s pass and print it. A full bus leaves the application awaiting approval.
 4. Try a route change or renewal. The register retains the decision, timestamp, administrator and receipt. A cancellation releases the seat immediately.
 5. Open Reports, select a report and export CSV or Excel.

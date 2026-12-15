@@ -4,7 +4,7 @@
     <form class="toolbar">
       <label>Payment<select name="payment">
         <option value="">All payments</option>
-        {% for state in ["Verified","Unverified","Not required"] %}
+        {% for state in ["Verified","Not submitted","Reference submitted","Reference rejected","Not required"] %}
           <option {% if request.args.payment==state %}selected{% endif %}>{{state}}</option>
         {% endfor %}
       </select>
@@ -27,12 +27,12 @@
   <button>Search</button>
 </form>
 {% for q in history %}
-  <details class="record" data-record>
+  <details class="record" data-record {% if not admin and loop.first and q.status=='Awaiting payment' %}open{% endif %}>
     <summary>
       <strong>{{q.kind}} #{{q.id}}</strong> · {{q.student}} · {{q.route}} <span>{{q.status}}</span>
     </summary>
     <dl>
-      {% for label,value in [('Submitted',q.submitted),('Original route',q.original_route),('Boarding point',q.boarding),('Available seats',q.available),('Fee required',q.required_fee|rupees),('Payment',q.payment),('Receipt',q.receipt),('Decision',q.decision),('Decision date',q.decided_at)] %}
+      {% for label,value in [('Submitted',q.submitted),('Original route',q.original_route),('Boarding point',q.boarding),('Available seats',q.available),('Fee required',q.required_fee|rupees),('Payment',q.payment),('Submitted reference',q.submitted_reference),('Reference submitted at',q.submitted_at),('Verified demonstration receipt',q.receipt),('Decision',q.decision),('Decision date',q.decided_at)] %}
         {% if value!=none and value!='' %}
           <div>
             <dt>{{label}}</dt>
@@ -43,13 +43,11 @@
     </dl>
     {% if q.status in ['Awaiting approval','Awaiting payment'] %}
       {% if admin %}
-        {% if q.status=='Awaiting payment' %}
-          <form class="toolbar" method="post" action="/review/{{q.id}}/verify" data-confirm="Verify this recorded payment?">{{csrf()}}<label>Receipt reference<input required name="receipt">
-          </label>
-          <label>Verified amount<input required type="number" min="0" step=".01" name="amount">
-          </label>
-          <button>Verify payment</button>
-        </form>
+        {% if q.status=='Awaiting payment' and q.required_fee>0 %}
+          {% if q.payment=='Reference submitted' %}
+          <form method="post" action="/review/{{q.id}}/verify-approve" data-confirm="Verify this demonstration reference and approve the pass?">{{csrf()}}<small>Demonstration reference review only. No bank payment is verified.</small><button>Verify &amp; Approve Pass</button></form>
+          <form method="post" action="/review/{{q.id}}/reject-payment" data-confirm="Reject this reference and allow resubmission?">{{csrf()}}<button>Reject Payment Submission</button></form>
+          {% endif %}
       {% else %}
         <form method="post" action="/review/{{q.id}}/approve" data-confirm="Approve this request?">{{csrf()}}<button>Approve {{q.kind|lower}}</button>
       </form>
@@ -59,6 +57,7 @@
     <button class="secondary">Reject</button>
   </form>
 {% else %}
+  {% if q.status=='Awaiting payment' and q.required_fee>0 and q.payment in ['Not submitted','Reference rejected'] %}<a class="button" href="{{url_for('payment_form',rid=q.id)}}">Proceed to Payment</a>{% endif %}
   <form method="post" data-confirm="Withdraw this request?">{{csrf()}}<input type="hidden" name="id" value="{{q.id}}">
     <button class="secondary" name="kind" value="Withdraw">Withdraw request</button>
   </form>

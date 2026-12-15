@@ -6,7 +6,7 @@ Start with the form in templates/detail.html. The route ID, selected boarding po
 
 The requests_page handler opens a transaction and calls workflow.submit. That function checks the student's pending requests, current pass and the selected route-stop pair. It copies the quoted fee into requests. On success the handler redirects to a GET so refreshing the page retrieves the saved result.
 
-An administrator posts a receipt to /review/<id>/verify. workflow.decide compares Decimal amounts exactly and writes the verifier and timestamp to payments. A separate approval POST allocates the seat and creates a pass. These are deliberately separate database commits. A failure to allocate leaves the verified receipt available for the next review.
+The student submits a fictional reference at /requests/<id>/payment. An administrator reviews the stored submission at /review/<id>/verify. workflow.decide compares Decimal amounts exactly and writes the verifier and timestamp to payments. A separate approval POST allocates the seat and creates a pass. These are deliberately separate database commits. A failure to allocate leaves the verified receipt available for the next review.
 
 ## Read the code in this order
 
